@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-website",
+  "description": "Portfolio of Mugwaneza Parfait",
+  "scripts": {
+    "build:css": "tailwindcss -i src/tailwind.css -o assets/css/site.css --minify",
+    "watch:css": "tailwindcss -i src/tailwind.css -o assets/css/site.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Parfai27/Portfolio_Website.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Parfai27/Portfolio_Website/issues"
+  },
+  "homepage": "https://github.com/Parfai27/Portfolio_Website#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

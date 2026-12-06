@@ -13,7 +13,7 @@
 
 ### 🛠️ **Tech Stack**
 - **HTML5** - Semantic structure
-- **CSS3** - Variables, flexbox, responsive design
+- **Tailwind CSS v4** - Source in `src/tailwind.css`, built to `assets/css/site.css` (run `npm install` then `npm run build:css` after changing classes)
 - **JavaScript** - Theme toggle functionality
 - **Three.js** - Animated 3D hero scene (`assets/js/hero-3d.js`), loaded from a CDN; respects reduced-motion and falls back to the 2D design without WebGL
 

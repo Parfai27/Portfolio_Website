@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Scan the pages and scripts for class names. */
+@source "../*.html";
+@source "../assets/js/*.js";
+@source not inline("ring");
+
+/* Dark mode follows the .dark class that assets/js/global.js sets on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens: light by default, dark under .dark. */
+:root {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --surface-2: #edf3f8;
+  --text: #101828;
+  --muted: #526072;
+  --line: rgba(16, 24, 40, 0.12);
+  --accent: #087a4b;
+  --accent-2: #1d5fd6;
+  --on-accent: #ffffff;
+}
+.dark {
+  --bg: #07111f;
+  --surface: #0d1b2d;
+  --surface-2: #12243a;
+  --text: #f4f7fb;
+  --muted: #a8b6c8;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #55e6a5;
+  --accent-2: #46a5ff;
+  --on-accent: #04130d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+}
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, Consolas, "SFMono-Regular", Menlo, monospace;
+
+  /* One corner radius for the whole site: only `rounded-ui` exists. */
+  --radius-*: initial;
+  --radius-ui: 8px;
+
+  /* No shadows anywhere: the shadow utilities are removed. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply min-h-screen overflow-x-hidden bg-bg font-sans leading-relaxed text-ink antialiased transition-colors; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-[min(1180px,calc(100%-32px))]; }
+  .eyebrow { @apply mb-3 text-xs font-extrabold tracking-[.14em] text-accent uppercase; }
+  .grad { @apply bg-linear-to-r from-accent to-accent-2 bg-clip-text text-transparent; }
+  .h-page { @apply text-[clamp(2.6rem,6vw,5rem)] leading-[1.04] font-bold tracking-[-.05em]; }
+  .h-section { @apply text-[clamp(1.9rem,4vw,3rem)] leading-[1.1] font-bold tracking-[-.04em]; }
+  .lead { @apply max-w-2xl text-[1.08rem] text-muted; }
+
+  .card { @apply rounded-ui border border-line bg-surface; }
+  .tag { @apply rounded-ui border border-line px-2.5 py-1 text-xs text-muted; }
+  .chip { @apply rounded-ui bg-surface-2 px-2.5 py-1.5 text-[.8rem] text-muted; }
+  .link { @apply font-bold text-accent no-underline hover:underline; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-ui border border-line px-[18px] py-3 font-bold no-underline transition-colors; }
+  .btn-primary { @apply border-accent bg-accent text-on-accent hover:opacity-90; }
+  .btn-secondary { @apply bg-surface hover:border-accent; }
+  .icon-btn { @apply grid size-10 cursor-pointer place-items-center rounded-ui border border-line bg-surface text-lg text-ink no-underline hover:border-accent; }
+
+  .nav-link { @apply block rounded-ui px-2.5 py-2 text-sm text-muted no-underline transition-colors hover:bg-surface-2 hover:text-ink aria-[current=page]:bg-surface-2 aria-[current=page]:text-ink; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Home page 3D scene (assets/js/hero-3d.js). */
+  #hero-3d {
+    position: absolute; inset: -120px -90px; z-index: -1;
+    width: calc(100% + 180px); height: calc(100% + 240px);
+    pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+    -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent);
+    mask-image: radial-gradient(closest-side, #000 86%, transparent);
+  }
+  #hero-3d.ready { opacity: 1; }
+  @media (max-width: 900px) {
+    #hero-3d { inset: -50px -16px; width: calc(100% + 32px); height: calc(100% + 100px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+}
