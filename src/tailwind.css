@@ -90,6 +90,25 @@
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.visible { opacity: 1; transform: none; }
 
+  /* Home headline: words stacked in one grid cell, flipped like a cube face (global.js cycles them). */
+  .word-rotator {
+    display: grid;
+    perspective: 900px;
+    padding-bottom: .08em; /* room for descenders under the clipped gradient text */
+  }
+  .word-rotator > span {
+    grid-area: 1 / 1;
+    width: max-content;
+    white-space: nowrap;
+    transform-origin: 50% 50% -0.55em;
+    transform: rotateX(-90deg);
+    opacity: 0;
+    backface-visibility: hidden;
+    transition: transform .8s cubic-bezier(.2, .75, .2, 1), opacity .8s ease;
+  }
+  .word-rotator > span.is-in { transform: rotateX(0deg); opacity: 1; }
+  .word-rotator > span.is-out { transform: rotateX(90deg); opacity: 0; }
+
   /* Home page 3D scene (assets/js/hero-3d.js). */
   #hero-3d {
     position: absolute; inset: -120px -90px; z-index: -1;

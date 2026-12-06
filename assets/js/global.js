@@ -59,6 +59,29 @@
     });
   });
 
+  // Rotating headline words (home page): flip to the next word every few seconds.
+  var rotator = document.querySelector("[data-rotator]");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (rotator && !still) {
+    var words = rotator.children;
+    var current = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      var next = (current + 1) % words.length;
+      var outgoing = words[current];
+      var incoming = words[next];
+      outgoing.classList.remove("is-in");
+      outgoing.classList.add("is-out");
+      // Start the incoming word from below without animating that reset.
+      incoming.style.transition = "none";
+      incoming.classList.remove("is-out");
+      void incoming.offsetWidth;
+      incoming.style.transition = "";
+      incoming.classList.add("is-in");
+      current = next;
+    }, 2600);
+  }
+
   // Print the CV (about page).
   document.querySelectorAll("[data-print]").forEach(function (button) {
     button.addEventListener("click", function () { window.print(); });
