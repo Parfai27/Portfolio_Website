@@ -1,3 +1,5 @@
 node_modules/
 .playwright-mcp/
 *.patch
+.vercel
+.env*
